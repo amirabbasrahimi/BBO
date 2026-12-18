@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beaver-behavior-optimizer"
+version = "0.1.0"
+description = "Python implementation and experimental evaluation of Beaver Behavior Optimizer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[tool.setuptools]
+packages = ["algorithms", "benchmarks"]

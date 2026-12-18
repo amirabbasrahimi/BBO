@@ -1,0 +1,80 @@
+# Beaver Behavior Optimizer (BBO)
+
+An independent Python implementation and experimental evaluation of the Beaver Behavior Optimizer metaheuristic.
+
+> **Research note:** This repository documents an algorithm-level Python implementation. It does not claim bit-for-bit numerical equivalence with MATLAB. MATLAB and NumPy may generate different random streams even when initialized with the same seed.
+
+## Features
+
+- NumPy-based BBO implementation
+- Benchmark suite F1–F23
+- Repeated experiments with configurable population, iterations, and random seeds
+- Raw per-run results and per-function summary statistics
+- Convergence plots
+- Unit tests and continuous integration
+
+## Installation
+
+Python 3.10 or newer is recommended.
+
+```bash
+python -m venv .venv
+# Linux / macOS
+source .venv/bin/activate
+# Windows PowerShell
+# .venv\\Scripts\\Activate.ps1
+
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Run tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Run experiments
+
+Quick validation:
+
+```bash
+python run_experiments.py --quick
+```
+
+Full experiment (23 functions, 30 independent runs, population 30, 500 iterations):
+
+```bash
+python run_experiments.py
+```
+
+Outputs are written to `results/`:
+- `raw_runs.csv`
+- `summary_by_function.csv`
+- `experiment_metadata.json`
+- `plots/`
+
+## Reproducibility
+
+Pass a `numpy.random.Generator` to the optimizer through its `rng` argument. The experiment runner also seeds NumPy's legacy global random state because benchmark F7 uses `np.random.rand()` internally. F7 is stochastic at objective-evaluation level; results should be interpreted accordingly.
+
+## Algorithm and experimental notes
+
+See:
+- [Algorithm overview](docs/algorithm.md)
+- [Experimental methodology](docs/experiments.md)
+- [MATLAB comparison limitations](docs/matlab-comparison.md)
+
+The committed results are the output of the experiment configuration recorded in `results/experiment_metadata.json`. They are provided as a reproducibility reference, not as a guarantee that every machine will produce identical floating-point values.
+
+## Benchmark suite
+
+The benchmark functions F1–F23 are part of this project and are included to make the experiments reproducible. Function F7 contains a random additive term during objective evaluation; this stochastic behavior is retained and should be considered when interpreting its results.
+
+## Reference
+
+K. Ouyang et al., “Beaver behavior optimizer: A novel metaheuristic algorithm for solar PV parameter identification and engineering problems,” *Journal of Advanced Research*, 2026.
+
+DOI: https://doi.org/10.1016/j.jare.2025.09.001
+
+Original MATLAB implementation: https://github.com/oykc1234/BBO

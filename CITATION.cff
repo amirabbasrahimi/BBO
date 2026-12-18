@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the original BBO research article and this repository."
+title: "Beaver Behavior Optimizer: Python Implementation"
+type: software
+license: "MIT"
+repository-code: "https://github.com/amirabbasrahimi/beaver-behavior-optimizer"
+preferred-citation:
+  type: article
+  title: "Beaver behavior optimizer: A novel metaheuristic algorithm for solar PV parameter identification and engineering problems"
+  journal: "Journal of Advanced Research"
+  year: 2026
+  doi: "10.1016/j.jare.2025.09.001"
