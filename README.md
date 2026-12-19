@@ -54,6 +54,12 @@ Outputs are written to `results/`:
 - `experiment_metadata.json`
 - `plots/`
 
+## Run the example
+
+```bash
+python -m examples.sphere_optimization
+```
+
 ## Reproducibility
 
 Pass a `numpy.random.Generator` to the optimizer through its `rng` argument. The experiment runner also seeds NumPy's legacy global random state because benchmark F7 uses `np.random.rand()` internally. F7 is stochastic at objective-evaluation level; results should be interpreted accordingly.
