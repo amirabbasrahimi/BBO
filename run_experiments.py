@@ -100,8 +100,10 @@ def run_experiments(
         "base_seed": seed,
         "objective_direction": "minimize",
         "benchmark_source": "benchmarks/benchmark_functions.py:get_benchmark",
+        "benchmark_provenance": "authored_by_project_maintainer_with_ai_assistance",
+        "benchmark_license_status": "covered_by_repository_root_MIT_license",
         "functions": [f"F{i}" for i in range(1, 24)],
-        "note": "F7 includes a random additive term in the instructor-provided benchmark file.",
+        "note": "F7 includes a random additive term at each objective evaluation.",
         "elapsed_total_seconds": time.perf_counter() - total_start,
     }
     (output_path / "experiment_metadata.json").write_text(

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Amir Abbas Rahimi
+
 import numpy as np
 
 def F1(x):

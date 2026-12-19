@@ -39,6 +39,19 @@ class BBOTests(unittest.TestCase):
             self.assertLess(lb, ub)
             self.assertGreaterEqual(dimension, 2)
 
+    def test_experiment_metadata_declares_benchmark_provenance_and_license(self):
+        import json
+        from pathlib import Path
+
+        metadata_path = Path(__file__).resolve().parents[1] / "results" / "experiment_metadata.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            metadata["benchmark_license_status"],
+            "covered_by_repository_root_MIT_license",
+        )
+        self.assertIn("ai_assistance", metadata["benchmark_provenance"])
+        self.assertIn("not to third-party", metadata["benchmark_scope_note"])
+
     def test_invalid_population_is_rejected(self):
         with self.assertRaises(ValueError):
             bbo(sphere, 2, -1, 1, 10, 3, rng=np.random.default_rng(1))

@@ -31,6 +31,9 @@
     "F22",
     "F23"
   ],
-  "note": "F7 includes a random additive term in the instructor-provided benchmark file.",
-  "elapsed_total_seconds": 1291.8354472520004
+  "note": "F7 includes a random additive term at each objective evaluation.",
+  "elapsed_total_seconds": 1291.8354472520004,
+  "benchmark_provenance": "python_implementation_prepared_by_project_maintainer_with_ai_assistance",
+  "benchmark_license_status": "covered_by_repository_root_MIT_license",
+  "benchmark_scope_note": "MIT applies to the project-authored Python implementation, not to third-party benchmark definitions, external datasets, MATLAB archives, or compiled binaries."
 }

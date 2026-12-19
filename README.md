@@ -75,7 +75,11 @@ The committed results are the output of the experiment configuration recorded in
 
 ## Benchmark suite
 
-The benchmark functions F1–F23 are part of this project and are included to make the experiments reproducible. Function F7 contains a random additive term during objective evaluation; this stochastic behavior is retained and should be considered when interpreting its results.
+The repository includes Python implementations of benchmark functions F1–F23. The implementation was prepared by the project maintainer with AI assistance; it was not supplied by the instructor. These are established numerical test problems, and this repository does not claim authorship of their underlying mathematical definitions.
+
+The root-level MIT license applies to the project-authored Python implementation in this repository, including the benchmarks/benchmark_functions.py module. It does not grant redistribution rights for separate upstream MATLAB source archives, CEC benchmark packages, datasets, or compiled binaries. Those materials must be reviewed under their own license terms before redistribution.
+
+Function F7 includes a random additive term during each objective evaluation. This stochastic behavior is retained and should be considered when interpreting its results.
 
 ## Reference
 
