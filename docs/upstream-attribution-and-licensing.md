@@ -16,7 +16,7 @@ The GitHub repository is the source of the original MATLAB implementation identi
 - Upstream `main`: retained as the original authors' MATLAB repository branch.
 - Fork `python-port`: this project's Python implementation and development history.
 - Local Git remote `upstream`: `https://github.com/oykc1234/BBO.git`.
-- Local Git remote `github-fork`: `https://github.com/amirabbasrahimi/BBO.git`.
+- Local Git remote `origin` (GitHub fork): `https://github.com/amirabbasrahimi/BBO.git`.
 
 The Python branch does not copy or redistribute the upstream MATLAB ZIP or CEC compiled binaries. Keep the upstream branch intact; do not replace its files with Python project files.
 
