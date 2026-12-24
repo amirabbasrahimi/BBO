@@ -67,6 +67,16 @@ python -m examples.sphere_optimization
 
 Pass a `numpy.random.Generator` to the optimizer through its `rng` argument. The experiment runner also seeds NumPy's legacy global random state because benchmark F7 uses `np.random.rand()` internally. F7 is stochastic at objective-evaluation level; results should be interpreted accordingly.
 
+## Visual performance results
+
+The full paired validation covered 23 functions × 30 paired runs (690 comparisons), with **100% exact output parity**, **1.240× aggregate speedup**, and **19.33% aggregate runtime reduction**. The optimized variant had a lower mean runtime on all 23 functions.
+
+![Mean runtime comparison: MATLAB-aligned reference vs optimized variant](results/optimized-comparison/full-2026-12-25/runtime_comparison.png)
+
+![Runtime reduction by benchmark function](results/optimized-comparison/full-2026-12-25/runtime_reduction_by_function.png)
+
+See the [complete visual gallery](docs/visual-results.md) for paired speedup distributions, the 690-run exact-match matrix, and all 23 reference convergence plots. Detailed methods and limitations are documented in the [full validation report](docs/full-validation-results.md).
+
 ## Algorithm and experimental notes
 
 See:
@@ -75,6 +85,7 @@ See:
 - [Optimized variant and parity results](docs/optimized-variant.md)
 - [Full reference-versus-optimized validation protocol](docs/full-validation-protocol.md)
 - [Completed full validation results and reproducibility artifacts](docs/full-validation-results.md)
+- [Visual performance results and convergence gallery](docs/visual-results.md)
 - [Algorithm overview](docs/algorithm.md)
 - [Experimental methodology](docs/experiments.md)
 - [MATLAB comparison limitations](docs/matlab-comparison.md)

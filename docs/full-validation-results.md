@@ -79,3 +79,7 @@ For each pair, the runner reset the same seed before each implementation and com
 - `results/optimized-comparison/full-2026-12-25/experiment_metadata.json` — run configuration, environment, source hashes and aggregate metrics.
 - `results/optimized-comparison/full-2026-12-25/runtime_by_function.png` — runtime comparison plot.
 - Runner: `scripts/compare_reference_optimized.py`.
+
+## Visualizations
+
+See the [visual results and convergence gallery](visual-results.md) for rendered runtime comparisons, per-function speedups, paired speedup distributions, exact-match coverage and the 23 reference convergence plots.

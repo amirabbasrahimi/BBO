@@ -9,3 +9,5 @@ The result bundle contains:
 - `results/plots/`: convergence plots
 
 The summary statistics should be recomputed from raw records when validating a new result bundle. Benchmark functions have different scales and properties; raw objective values should not be compared across unrelated functions as a single ranking.
+
+The [visual results page](visual-results.md) presents the archived convergence curves and the separate paired reference-versus-optimized performance comparison.
