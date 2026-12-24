@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from algorithms import bbo
+from algorithms import bbo, bbo_optimized
 from benchmarks import get_benchmark
 
 
@@ -205,6 +205,59 @@ class BBOTests(unittest.TestCase):
         self.assertEqual(
             [call[0] for call in rng.calls].count("integers"), 7
         )
+
+    def test_optimized_variant_is_exactly_equivalent_for_supported_rngs(self):
+        rng_factories = [
+            lambda: np.random.default_rng(8128),
+            lambda: np.random.RandomState(8128),
+        ]
+        for make_rng in rng_factories:
+            reference = bbo(
+                sphere, 6, -5.0, 5.0, 45, 16, rng=make_rng()
+            )
+            candidate = bbo_optimized(
+                sphere, 6, -5.0, 5.0, 45, 16, rng=make_rng()
+            )
+            np.testing.assert_array_equal(candidate[0], reference[0])
+            self.assertEqual(candidate[1], reference[1])
+            np.testing.assert_array_equal(candidate[2], reference[2])
+
+        # Also verify the legacy global module used by run_experiments.py.
+        np.random.seed(9917)
+        reference = bbo(sphere, 6, -5.0, 5.0, 45, 16, rng=np.random)
+        np.random.seed(9917)
+        candidate = bbo_optimized(
+            sphere, 6, -5.0, 5.0, 45, 16, rng=np.random
+        )
+        np.testing.assert_array_equal(candidate[0], reference[0])
+        self.assertEqual(candidate[1], reference[1])
+        np.testing.assert_array_equal(candidate[2], reference[2])
+
+        # Scripted stream verifies identical random-call and objective-call order.
+        reference_rng = ScriptedRNG()
+        candidate_rng = ScriptedRNG()
+        reference_evaluations = []
+        candidate_evaluations = []
+
+        def reference_objective(x):
+            reference_evaluations.append(np.asarray(x).copy())
+            return sphere(x)
+
+        def candidate_objective(x):
+            candidate_evaluations.append(np.asarray(x).copy())
+            return sphere(x)
+
+        reference = bbo(
+            reference_objective, 1, 0.0, 1.0, 2, 4, rng=reference_rng
+        )
+        candidate = bbo_optimized(
+            candidate_objective, 1, 0.0, 1.0, 2, 4, rng=candidate_rng
+        )
+        np.testing.assert_array_equal(candidate[0], reference[0])
+        self.assertEqual(candidate[1], reference[1])
+        np.testing.assert_array_equal(candidate[2], reference[2])
+        np.testing.assert_array_equal(candidate_evaluations, reference_evaluations)
+        self.assertEqual(candidate_rng.calls, reference_rng.calls)
 
     def test_invalid_population_is_rejected(self):
         with self.assertRaises(ValueError):
