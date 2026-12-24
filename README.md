@@ -74,6 +74,7 @@ See:
 - [Measured performance baseline](docs/performance-baseline.md)
 - [Optimized variant and parity results](docs/optimized-variant.md)
 - [Full reference-versus-optimized validation protocol](docs/full-validation-protocol.md)
+- [Completed full validation results and reproducibility artifacts](docs/full-validation-results.md)
 - [Algorithm overview](docs/algorithm.md)
 - [Experimental methodology](docs/experiments.md)
 - [MATLAB comparison limitations](docs/matlab-comparison.md)
