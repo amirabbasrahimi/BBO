@@ -20,6 +20,8 @@ The GitHub repository is the source of the original MATLAB implementation identi
 
 The Python branch does not copy or redistribute the upstream MATLAB ZIP or CEC compiled binaries. Keep the upstream branch intact; do not replace its files with Python project files.
 
+The Python branch preserves the commit history of the earlier standalone Python repository. Its history is independent of upstream `main` (there is no common Git ancestor), while the GitHub repository itself retains the formal fork relationship. This branch is intended as a maintained Python port, not as a pull-request branch back into the authors’ MATLAB repository; do not imply that GitHub can produce a normal upstream PR from this unrelated history.
+
 ## License status and scope
 
 At the time this branch was prepared, GitHub's repository metadata reported no recognized license for `oykc1234/BBO`, and the upstream repository had no `LICENSE` file (`GET /repos/oykc1234/BBO/license` returned 404). Therefore:
