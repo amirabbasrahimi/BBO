@@ -1,6 +1,8 @@
-# Beaver Behavior Optimizer (BBO)
+# Beaver Behavior Optimizer (BBO) — Python Port
 
-A Python fork/continuation of the released MATLAB Beaver Behavior Optimizer (BBO), with a MATLAB-aligned reference implementation and reproducible experiments.
+A MATLAB-aligned Python implementation and experimental continuation of the Beaver Behavior Optimizer (BBO). This project is maintained in the `python-port` branch of the GitHub fork of the original authors' repository.
+
+> **Upstream project:** [oykc1234/BBO](https://github.com/oykc1234/BBO) — the original MATLAB implementation published by the BBO authors. This Python branch does not replace or claim authorship of the original algorithm. See [upstream attribution and licensing](docs/upstream-attribution-and-licensing.md).
 
 > **Research note:** This repository documents an algorithm-level Python implementation. It does not claim bit-for-bit numerical equivalence with MATLAB. MATLAB and NumPy may generate different random streams even when initialized with the same seed.
 
@@ -83,14 +85,18 @@ The repository includes a classical 23-function benchmark suite (F1–F23), comb
 
 The Python implementation was prepared by the project maintainer with AI assistance; it was not supplied by the instructor. These are established numerical test problems, and this repository does not claim authorship of their underlying mathematical definitions.
 
-The root-level MIT license applies to the project-authored Python implementation in this repository, including the benchmarks/benchmark_functions.py module. It does not grant redistribution rights for separate upstream MATLAB source archives, CEC benchmark packages, datasets, or compiled binaries. Those materials must be reviewed under their own license terms before redistribution.
+The root-level MIT license is intended for project-authored Python implementation, benchmark implementation, tests, and documentation in this branch. It does not grant rights to the upstream MATLAB source or other third-party materials. The upstream repository currently has no detected LICENSE file; do not infer an upstream license from this project’s MIT license. See [upstream attribution and licensing](docs/upstream-attribution-and-licensing.md) before redistribution or commercial reuse.
 
 Function F7 includes a random additive term during each objective evaluation. This stochastic behavior is retained and should be considered when interpreting its results.
 
-## Reference
+## Reference and upstream
 
-K. Ouyang et al., “Beaver behavior optimizer: A novel metaheuristic algorithm for solar PV parameter identification and engineering problems,” *Journal of Advanced Research*, 2026.
+K. Ouyang et al., “Beaver behavior optimizer: A novel metaheuristic algorithm for solar PV parameter identification and engineering problems,” *Journal of Advanced Research*, 84 (2026), 525–555.
 
 DOI: https://doi.org/10.1016/j.jare.2025.09.001
 
-Original MATLAB implementation: https://github.com/oykc1234/BBO
+- Original authors’ repository: https://github.com/oykc1234/BBO
+- This GitHub fork: https://github.com/amirabbasrahimi/BBO
+- Python implementation branch: `python-port`
+
+Please cite the original paper when referring to the BBO algorithm and cite this repository when using this Python implementation.
