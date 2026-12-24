@@ -68,6 +68,7 @@ Pass a `numpy.random.Generator` to the optimizer through its `rng` argument. The
 
 See:
 - [MATLAB-aligned baseline and future optimization policy](docs/matlab-aligned-baseline.md)
+- [Measured performance baseline](docs/performance-baseline.md)
 - [Algorithm overview](docs/algorithm.md)
 - [Experimental methodology](docs/experiments.md)
 - [MATLAB comparison limitations](docs/matlab-comparison.md)
