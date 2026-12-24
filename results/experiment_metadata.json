@@ -32,8 +32,46 @@
     "F23"
   ],
   "note": "F7 includes a random additive term at each objective evaluation.",
-  "elapsed_total_seconds": 1291.8354472520004,
+  "elapsed_total_seconds": 1296.1584091031764,
   "benchmark_provenance": "python_implementation_prepared_by_project_maintainer_with_ai_assistance",
   "benchmark_license_status": "covered_by_repository_root_MIT_license",
-  "benchmark_scope_note": "MIT applies to the project-authored Python implementation, not to third-party benchmark definitions, external datasets, MATLAB archives, or compiled binaries."
+  "benchmark_scope_note": "MIT applies to the project-authored Python implementation, not to third-party benchmark definitions, external datasets, MATLAB archives, or compiled binaries.",
+  "benchmark_validation": {
+    "date": "2026-12-24",
+    "suite_scope": "23 classical benchmark functions; not the CEC 2017 F1-F30 or CEC 2022 F1-F12 suites used in the BBO paper",
+    "reference_optimum": -3.3223680114,
+    "observed_reference_point_value": -3.3223680114155116,
+    "revalidation": {
+      "functions_recomputed": [
+        "F16",
+        "F17",
+        "F20"
+      ],
+      "population": 30,
+      "iterations": 500,
+      "independent_runs": 30,
+      "base_seed": 42,
+      "seed_schedule": "42 + function_index*1000 + run_index_zero_based",
+      "elapsed_seconds": 34.21154182600003,
+      "other_function_records": "F1-F15, F18-F19 and F21-F23 retained from the original 2026-12-19 experiment; F16, F17 and F20 rerun with the original seed schedule.",
+      "runs_per_function": 30,
+      "total_runs": 90,
+      "additional_elapsed_seconds_F16_F17": 23.182562800000596,
+      "independent_runs_per_function": 30,
+      "total_elapsed_seconds": 57.394104626000626
+    },
+    "corrected_functions": [
+      "F16",
+      "F17",
+      "F20"
+    ],
+    "corrections": {
+      "F16": "Six-Hump Camel bounds corrected to x1 in [-3,3], x2 in [-2,2].",
+      "F17": "Branin bounds corrected to x1 in [-5,10], x2 in [0,15].",
+      "F20": "Hartmann 6 P[3,2] corrected from 0.1415 to the published 0.1451."
+    }
+  },
+  "benchmark_suite": "classical_23_function_collection",
+  "benchmark_suite_scope_note": "This local F1-F23 collection is not the CEC 2017 F1-F30 or CEC 2022 F1-F12 suites used in the original BBO paper.",
+  "elapsed_measurement_basis": "Sum of elapsed_seconds across the 690 current raw run records; excludes plotting, CSV writing and other experiment-runner overhead."
 }

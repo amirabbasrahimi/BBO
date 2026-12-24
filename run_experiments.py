@@ -100,6 +100,8 @@ def run_experiments(
         "base_seed": seed,
         "objective_direction": "minimize",
         "benchmark_source": "benchmarks/benchmark_functions.py:get_benchmark",
+        "benchmark_suite": "classical_23_function_collection",
+        "benchmark_suite_scope_note": "This local F1-F23 collection is not the CEC 2017 F1-F30 or CEC 2022 F1-F12 suites used in the original BBO paper.",
         "benchmark_provenance": "authored_by_project_maintainer_with_ai_assistance",
         "benchmark_license_status": "covered_by_repository_root_MIT_license",
         "functions": [f"F{i}" for i in range(1, 24)],

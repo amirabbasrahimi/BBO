@@ -75,7 +75,9 @@ The committed results are the output of the experiment configuration recorded in
 
 ## Benchmark suite
 
-The repository includes Python implementations of benchmark functions F1–F23. The implementation was prepared by the project maintainer with AI assistance; it was not supplied by the instructor. These are established numerical test problems, and this repository does not claim authorship of their underlying mathematical definitions.
+The repository includes a classical 23-function benchmark suite (F1–F23), combining scalable numerical test functions with fixed-dimensional global-optimization problems. This is **not** the CEC 2017 F1–F30 or CEC 2022 F1–F12 benchmark suite used in the original BBO paper; results from these different suites must not be presented as a reproduction of the paper's CEC experiments. See [benchmark validation](docs/benchmark-validation.md) for function identities, domains, reference optima, provenance, and validation status.
+
+The Python implementation was prepared by the project maintainer with AI assistance; it was not supplied by the instructor. These are established numerical test problems, and this repository does not claim authorship of their underlying mathematical definitions.
 
 The root-level MIT license applies to the project-authored Python implementation in this repository, including the benchmarks/benchmark_functions.py module. It does not grant redistribution rights for separate upstream MATLAB source archives, CEC benchmark packages, datasets, or compiled binaries. Those materials must be reviewed under their own license terms before redistribution.
 
