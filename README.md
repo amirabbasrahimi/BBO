@@ -1,6 +1,6 @@
 # Beaver Behavior Optimizer (BBO)
 
-An independent Python implementation and experimental evaluation of the Beaver Behavior Optimizer metaheuristic.
+A Python fork/continuation of the released MATLAB Beaver Behavior Optimizer (BBO), with a MATLAB-aligned reference implementation and reproducible experiments.
 
 > **Research note:** This repository documents an algorithm-level Python implementation. It does not claim bit-for-bit numerical equivalence with MATLAB. MATLAB and NumPy may generate different random streams even when initialized with the same seed.
 
@@ -67,6 +67,7 @@ Pass a `numpy.random.Generator` to the optimizer through its `rng` argument. The
 ## Algorithm and experimental notes
 
 See:
+- [MATLAB-aligned baseline and future optimization policy](docs/matlab-aligned-baseline.md)
 - [Algorithm overview](docs/algorithm.md)
 - [Experimental methodology](docs/experiments.md)
 - [MATLAB comparison limitations](docs/matlab-comparison.md)
