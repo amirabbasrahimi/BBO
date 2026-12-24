@@ -9,6 +9,45 @@ def sphere(x):
     return float(np.sum(np.asarray(x) ** 2))
 
 
+class ScriptedRNG:
+    """Deterministic RNG stub for checking MATLAB-aligned call order."""
+
+    def __init__(self):
+        self.scalar_values = iter([
+            # Iteration 1: exploit, explore/learn, exploit, explore/disturb.
+            0.1, 0.5, 0.5,
+            0.9, 0.1, 0.5,
+            0.1, 0.5, 0.5,
+            0.9, 0.9,
+            # Iteration 2: E = 1, so every individual exploits.
+            0.1, 0.0, 0.0, 0.1,
+            0.1, 0.0, 0.0, 0.1,
+            0.1, 0.0, 0.0, 0.1,
+            0.1, 0.0, 0.0, 0.1,
+        ])
+        self.integer_values = iter([1, 0, 0, 1, 0, 0, 0])
+        self.normal_values = iter([0.0])
+        self.calls = []
+
+    def random(self, size=None):
+        if size is not None:
+            self.calls.append(("random_array", size))
+            return np.array([[0.1, 0.2, 0.3, 0.4]])
+        value = next(self.scalar_values)
+        self.calls.append(("random", value))
+        return value
+
+    def integers(self, low, high=None):
+        value = next(self.integer_values)
+        self.calls.append(("integers", low, high, value))
+        return value
+
+    def normal(self):
+        value = next(self.normal_values)
+        self.calls.append(("normal", value))
+        return value
+
+
 class BBOTests(unittest.TestCase):
     def test_sphere_returns_valid_solution(self):
         position, score, curve = bbo(
@@ -128,6 +167,44 @@ class BBOTests(unittest.TestCase):
         self.assertIn("not to third-party", metadata["benchmark_scope_note"])
         self.assertEqual(metadata["benchmark_suite"], "classical_23_function_collection")
         self.assertIn("not the CEC 2017", metadata["benchmark_suite_scope_note"])
+
+    def test_matlab_aligned_sequential_update_and_random_call_order(self):
+        rng = ScriptedRNG()
+        evaluated = []
+
+        def tracked_sphere(x):
+            point = np.asarray(x, dtype=float).copy()
+            evaluated.append(float(point[0]))
+            return float(np.sum(point ** 2))
+
+        position, score, curve = bbo(
+            tracked_sphere, 1, 0.0, 1.0, 2, 4, rng=rng
+        )
+
+        # Initial objective calls are followed by immediate per-individual
+        # evaluations in iteration order, then by the second iteration.
+        # In particular, i=0's rejected position update remains in population
+        # (0.15) while its old fitness is retained; i=1 then learns from 0.15.
+        # This deliberately preserves the released MATLAB source behavior.
+        np.testing.assert_allclose(
+            evaluated,
+            [0.1, 0.2, 0.3, 0.4, 0.15, 0.175, 0.125, 0.4, 0.15, 0.1725, 0.125, 0.37],
+            atol=1e-12,
+        )
+        np.testing.assert_allclose(position, [0.1], atol=1e-12)
+        self.assertAlmostEqual(score, 0.01, places=12)
+        np.testing.assert_allclose(curve, [0.01, 0.01], atol=1e-12)
+
+        # The scripted stream proves phase selection is per individual,
+        # architect learning and Gaussian disturbance are distinct branches,
+        # and random draws are consumed in the expected sequential order.
+        self.assertEqual(rng.calls[0], ("random_array", (1, 4)))
+        self.assertEqual(
+            [call[0] for call in rng.calls].count("normal"), 1
+        )
+        self.assertEqual(
+            [call[0] for call in rng.calls].count("integers"), 7
+        )
 
     def test_invalid_population_is_rejected(self):
         with self.assertRaises(ValueError):

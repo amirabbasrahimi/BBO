@@ -40,10 +40,11 @@ The current Python algorithm source is therefore already the same source file as
 - Exploration sorts current fitness and chooses `round(N * 0.25)` architects using positive MATLAB-style rounding (`floor(x + 0.5)`).
 - Architects may select themselves, as the MATLAB code permits.
 - Non-architects make a per-coordinate choice between learning from an architect and Gaussian disturbance.
-- Individuals are processed sequentially. Clipping, objective evaluation, greedy acceptance and best-solution update occur immediately after each individual update.
+- Individuals are processed sequentially. Clipping, objective evaluation, greedy fitness acceptance and best-solution update occur immediately after each individual update.
+- Important MATLAB behavior: a candidate position is mutated in-place before evaluation and is **not rolled back** when its new fitness is worse. In that case the stored fitness remains unchanged while the population position remains changed. Later individuals can therefore learn from a position whose stored fitness describes its previous position. This apparent position/fitness mismatch is part of the released source behavior and must be preserved in the reference port.
 - The convergence curve stores the best-so-far value once per iteration.
 
-These details are part of the baseline's behavioral contract. Refactors that change random draw order, evaluation order, in-place update semantics, tie handling or acceptance timing require explicit parity review.
+These details are part of the baseline's behavioral contract. Refactors that change random draw order, evaluation order, in-place update semantics, rejected-position rollback, tie handling or acceptance timing require explicit parity review.
 
 ## 4. MATLAB parity versus bitwise reproducibility
 
